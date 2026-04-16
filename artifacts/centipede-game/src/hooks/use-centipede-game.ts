@@ -1,11 +1,11 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { 
-  GameConfig, GameState, Action, Player, 
-  generatePayoffs, getAIAction 
+  GameConfig, GameState, Action,
+  generatePayoffs
 } from '../lib/game-logic';
 
 const DEFAULT_CONFIG: GameConfig = {
-  numStages: 6,
+  numStages: 4,
   mode: 'PvP',
   p1IsAI: false,
   p2IsAI: false,
@@ -47,23 +47,16 @@ export function useCentipedeGame() {
     setAutoPlay(false);
   }, [config]);
 
-  // Update config and reset if necessary
   const updateConfig = (newConfig: Partial<GameConfig>) => {
     setConfig(prev => {
-      const updated = { ...prev, ...newConfig };
-      if (newConfig.mode) {
-        if (newConfig.mode === 'PvP') {
-          updated.p1IsAI = false;
-          updated.p2IsAI = false;
-        } else if (newConfig.mode === 'PvAI') {
-          updated.p1IsAI = false;
-          updated.p2IsAI = true;
-        } else if (newConfig.mode === 'AIvAI') {
-          updated.p1IsAI = true;
-          updated.p2IsAI = true;
-        }
-      }
-      return updated;
+      return {
+        ...prev,
+        ...newConfig,
+        numStages: 4,
+        mode: 'PvP',
+        p1IsAI: false,
+        p2IsAI: false
+      };
     });
   };
 
@@ -112,50 +105,11 @@ export function useCentipedeGame() {
     });
   }, [gameState.isFinished, config.numStages]);
 
-  const stepAI = useCallback(() => {
-    if (gameState.isFinished) return;
-    
-    const isP1Turn = gameState.currentPlayer === 1;
-    const isAITurn = (isP1Turn && config.p1IsAI) || (!isP1Turn && config.p2IsAI);
-    
-    if (isAITurn) {
-      const style = isP1Turn ? config.p1AIStyle : config.p2AIStyle;
-      const action = getAIAction(
-        style, 
-        gameState.stage, 
-        gameState.currentPlayer, 
-        gameState.takePayoffs, 
-        gameState.finalPassPayoff
-      );
-      handleAction(action);
-    }
-  }, [gameState, config, handleAction]);
-
-  // AI vs AI auto-play loop
   useEffect(() => {
-    if (autoPlay && !gameState.isFinished && config.mode === 'AIvAI') {
-      autoPlayTimerRef.current = window.setTimeout(() => {
-        stepAI();
-      }, 1000);
-    }
-    
     return () => {
       if (autoPlayTimerRef.current) clearTimeout(autoPlayTimerRef.current);
-    };
-  }, [autoPlay, gameState.stage, gameState.isFinished, config.mode, stepAI]);
-
-  // Human vs AI trigger
-  useEffect(() => {
-    if (config.mode === 'PvAI' && !gameState.isFinished) {
-      const isP1Turn = gameState.currentPlayer === 1;
-      if (!isP1Turn) { // P2 is AI
-        const timer = setTimeout(() => {
-          stepAI();
-        }, 1200); // Small delay to feel natural
-        return () => clearTimeout(timer);
-      }
     }
-  }, [config.mode, gameState.currentPlayer, gameState.isFinished, stepAI]);
+  }, []);
 
   return {
     config,
@@ -165,6 +119,6 @@ export function useCentipedeGame() {
     resetGame,
     autoPlay,
     setAutoPlay,
-    stepAI
+    stepAI: () => {}
   };
 }

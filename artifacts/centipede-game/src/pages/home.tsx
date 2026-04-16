@@ -4,7 +4,7 @@ import { CentipedePath } from '@/components/game/CentipedePath';
 import { AnalysisPanel } from '@/components/game/AnalysisPanel';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { Play, RotateCcw, Pause, StepForward, ArrowRight, Grab } from 'lucide-react';
+import { RotateCcw, ArrowRight, Grab } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 
@@ -14,14 +14,11 @@ export default function Home() {
     gameState,
     updateConfig,
     handleAction,
-    resetGame,
-    autoPlay,
-    setAutoPlay,
-    stepAI
+    resetGame
   } = useCentipedeGame();
 
   const isP1Turn = gameState.currentPlayer === 1;
-  const isAITurn = (isP1Turn && config.p1IsAI) || (!isP1Turn && config.p2IsAI);
+  const isAITurn = false;
   const currentPlayerColor = isP1Turn ? "text-primary" : "text-warning";
   const currentPayoffs = gameState.isFinished ? null : gameState.takePayoffs[gameState.stage];
 
@@ -41,7 +38,7 @@ export default function Home() {
           </div>
           <div className="flex items-center gap-4">
             <span className="text-sm font-mono bg-muted px-3 py-1 rounded-full border border-border">
-              {config.mode}
+              Human vs Human · 4 stages
             </span>
             <Button variant="outline" size="sm" onClick={resetGame}>
               <RotateCcw className="w-4 h-4 mr-2" /> Reset
@@ -142,7 +139,7 @@ export default function Home() {
                             <span className={currentPlayerColor}>Player {gameState.currentPlayer}</span> Turn
                           </h2>
                           <p className="text-sm text-muted-foreground mt-1">
-                            {isAITurn ? "AI is processing..." : "Make your choice."}
+                            Read the suggestion, then choose Pass or Take.
                           </p>
                         </div>
                         <div className="text-right">
@@ -153,48 +150,24 @@ export default function Home() {
                         </div>
                       </div>
 
-                      {config.mode === 'AIvAI' ? (
-                        <div className="mt-auto flex justify-center gap-4">
-                          <Button 
-                            size="lg" 
-                            variant={autoPlay ? "destructive" : "default"}
-                            onClick={() => setAutoPlay(!autoPlay)}
-                            className="w-32"
-                          >
-                            {autoPlay ? <Pause className="mr-2" /> : <Play className="mr-2" />}
-                            {autoPlay ? 'Pause' : 'Start'}
-                          </Button>
-                          <Button 
-                            size="lg" 
-                            variant="secondary"
-                            onClick={stepAI}
-                            disabled={autoPlay}
-                          >
-                            <StepForward className="mr-2" /> Step
-                          </Button>
-                        </div>
-                      ) : (
-                        <div className="mt-auto grid grid-cols-2 gap-4">
-                          <Button 
-                            size="lg" 
-                            variant="outline" 
-                            className="h-20 text-lg border-success/30 hover:border-success hover:bg-success/10 text-success"
-                            onClick={() => handleAction('PASS')}
-                            disabled={isAITurn}
-                          >
-                            <ArrowRight className="mr-2 w-6 h-6" /> PASS
-                          </Button>
-                          <Button 
-                            size="lg" 
-                            variant="outline"
-                            className="h-20 text-lg border-destructive/30 hover:border-destructive hover:bg-destructive/10 text-destructive"
-                            onClick={() => handleAction('TAKE')}
-                            disabled={isAITurn}
-                          >
-                            <Grab className="mr-2 w-6 h-6" /> TAKE
-                          </Button>
-                        </div>
-                      )}
+                      <div className="mt-auto grid grid-cols-2 gap-4">
+                        <Button 
+                          size="lg" 
+                          variant="outline" 
+                          className="h-20 text-lg border-success/30 hover:border-success hover:bg-success/10 text-success"
+                          onClick={() => handleAction('PASS')}
+                        >
+                          <ArrowRight className="mr-2 w-6 h-6" /> PASS
+                        </Button>
+                        <Button 
+                          size="lg" 
+                          variant="outline"
+                          className="h-20 text-lg border-destructive/30 hover:border-destructive hover:bg-destructive/10 text-destructive"
+                          onClick={() => handleAction('TAKE')}
+                        >
+                          <Grab className="mr-2 w-6 h-6" /> TAKE
+                        </Button>
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>

@@ -18,7 +18,7 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 
 ## Artifacts
 
-- **Centipede Game** (`artifacts/centipede-game`, preview `/`): React + Vite educational simulator for the Centipede Game. Supports Human vs Human, Human vs AI, and AI vs AI modes with local game logic, configurable stages and AI strategy, payoff visualization, strategic recommendations, and action history.
+- **Centipede Game** (`artifacts/centipede-game`, preview `/`): React + Vite educational simulator for the Centipede Game. The current version is fixed to Human vs Human with exactly 4 stages, local game logic, payoff visualization, strategic recommendations for the current player, and action history.
 
 ## Key Commands
 

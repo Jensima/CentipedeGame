@@ -21,7 +21,7 @@ export function AnalysisPanel({ gameState, isAITurn }: AnalysisPanelProps) {
     <div className="space-y-4">
       <h3 className="text-lg font-semibold flex items-center gap-2">
         <Brain className="w-5 h-5 text-accent-foreground" />
-        Strategic Analysis
+        Player {currentPlayer} Suggestion
       </h3>
       
       {isAITurn ? (
@@ -35,6 +35,17 @@ export function AnalysisPanel({ gameState, isAITurn }: AnalysisPanelProps) {
         </Card>
       ) : (
         <div className="grid grid-cols-1 gap-3">
+          <Card className="bg-primary/10 border-primary/30">
+            <CardContent className="p-4">
+              <div className="flex items-center gap-2 text-sm font-semibold text-primary mb-2">
+                <Lightbulb className="w-4 h-4" />
+                Do this first
+              </div>
+              <p className="text-sm text-foreground leading-relaxed">
+                Compare taking now with what you expect the other player to do next. If you trust them to pass, passing can grow the payoff; if you think they will take, taking now protects your current payoff.
+              </p>
+            </CardContent>
+          </Card>
           <AnalysisCard 
             title="Backward Induction (SPNE)"
             icon={<Lightbulb className="w-4 h-4" />}
