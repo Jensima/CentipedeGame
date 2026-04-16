@@ -21,6 +21,7 @@ export default function Home() {
   const isAITurn = false;
   const currentPlayerColor = isP1Turn ? "text-primary" : "text-warning";
   const currentPayoffs = gameState.isFinished ? null : gameState.takePayoffs[gameState.stage];
+  const isPenaltyTurn = !gameState.isFinished && gameState.stage < 2;
 
   return (
     <div className="min-h-screen bg-background text-foreground flex flex-col font-sans">
@@ -69,10 +70,10 @@ export default function Home() {
                 gameState.history.map((entry, idx) => (
                   <div key={idx} className="flex justify-between items-center bg-background/50 p-2 rounded border border-border/50">
                     <span className={entry.player === 1 ? 'text-primary' : 'text-warning'}>
-                      P{entry.player}
+                      P{entry.player} · S{entry.stage + 1}
                     </span>
-                    <span className={entry.action === 'PASS' ? 'text-success' : 'text-destructive font-bold'}>
-                      {entry.action}
+                    <span className={entry.action === 'PASS' ? 'text-success' : entry.penalty ? 'text-warning font-bold' : 'text-destructive font-bold'}>
+                      {entry.penalty ? `TAKE PENALTY -${entry.penalty}` : entry.action}
                     </span>
                   </div>
                 ))
@@ -122,7 +123,7 @@ export default function Home() {
                     >
                       <h2 className="text-2xl font-bold text-foreground">Game Over</h2>
                       <div className="text-muted-foreground">
-                        {gameState.winner ? `Player ${gameState.winner} took the pot.` : "Mutual cooperation reached."}
+                        {gameState.winner ? `Player ${gameState.winner} took after the protected turns.` : "Mutual cooperation reached."}
                       </div>
                       <Button onClick={resetGame} className="mt-4">Play Again</Button>
                     </motion.div>
@@ -139,7 +140,7 @@ export default function Home() {
                             <span className={currentPlayerColor}>Player {gameState.currentPlayer}</span> Turn
                           </h2>
                           <p className="text-sm text-muted-foreground mt-1">
-                            Read the suggestion, then choose Pass or Take.
+                            {isPenaltyTurn ? "Taking now creates a penalty and play continues." : "Read the strategy suggestion, then choose Pass or Take."}
                           </p>
                         </div>
                         <div className="text-right">
@@ -162,10 +163,15 @@ export default function Home() {
                         <Button 
                           size="lg" 
                           variant="outline"
-                          className="h-20 text-lg border-destructive/30 hover:border-destructive hover:bg-destructive/10 text-destructive"
+                          className={cn(
+                            "h-20 text-lg",
+                            isPenaltyTurn
+                              ? "border-warning/30 hover:border-warning hover:bg-warning/10 text-warning"
+                              : "border-destructive/30 hover:border-destructive hover:bg-destructive/10 text-destructive"
+                          )}
                           onClick={() => handleAction('TAKE')}
                         >
-                          <Grab className="mr-2 w-6 h-6" /> TAKE
+                          <Grab className="mr-2 w-6 h-6" /> {isPenaltyTurn ? "TAKE PENALTY" : "TAKE"}
                         </Button>
                       </div>
                     </motion.div>

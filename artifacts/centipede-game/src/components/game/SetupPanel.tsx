@@ -9,7 +9,7 @@ interface SetupPanelProps {
   disabled: boolean;
 }
 
-export function SetupPanel({ config, updateConfig, disabled }: SetupPanelProps) {
+export function SetupPanel({ config }: SetupPanelProps) {
   return (
     <Card className="bg-card/40 border-muted backdrop-blur-sm">
       <CardHeader className="pb-4">
@@ -34,7 +34,7 @@ export function SetupPanel({ config, updateConfig, disabled }: SetupPanelProps) 
             <span className="text-xs font-mono bg-muted px-1.5 rounded">4</span>
           </div>
           <div className="rounded-md border border-border/60 bg-background/50 p-3 text-sm text-muted-foreground">
-            The match is fixed to four decision stages. If a player takes, the game ends immediately. If both players keep passing through stage 4, the game ends with the final mutual-pass payoff.
+            The match is fixed to four decision stages. Taking on stages 1 or 2 creates a penalty and play continues. From stage 3 onward, Take can end the game. If both players keep passing through stage 4, the game ends with the final mutual-pass payoff.
           </div>
         </div>
       </CardContent>

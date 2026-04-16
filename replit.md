@@ -18,7 +18,7 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 
 ## Artifacts
 
-- **Centipede Game** (`artifacts/centipede-game`, preview `/`): React + Vite educational simulator for the Centipede Game. The current version is fixed to Human vs Human with exactly 4 stages, local game logic, payoff visualization, strategic recommendations for the current player, and action history.
+- **Centipede Game** (`artifacts/centipede-game`, preview `/`): React + Vite educational simulator for the Centipede Game. The current version is fixed to Human vs Human with exactly 4 stages, local game logic, payoff visualization, stage-specific Nash-equilibrium recommendations for the current player, and action history. Taking during stages 1 or 2 applies a penalty and play continues; from stage 3 onward, Take can end the game.
 
 ## Key Commands
 

@@ -11,11 +11,8 @@ interface AnalysisPanelProps {
 export function AnalysisPanel({ gameState, isAITurn }: AnalysisPanelProps) {
   if (gameState.isFinished) return null;
 
-  const { stage, currentPlayer, takePayoffs, finalPassPayoff } = gameState;
-  const analysis = generateRecommendation(stage, currentPlayer, takePayoffs, finalPassPayoff);
-
-  const getBadgeColor = (action: string) => 
-    action === 'PASS' ? 'bg-success/10 text-success border-success/20' : 'bg-destructive/10 text-destructive border-destructive/20';
+  const { stage, currentPlayer, takePayoffs, finalPassPayoff, penalties } = gameState;
+  const analysis = generateRecommendation(stage, currentPlayer, takePayoffs, finalPassPayoff, penalties);
 
   return (
     <div className="space-y-4">
@@ -39,10 +36,10 @@ export function AnalysisPanel({ gameState, isAITurn }: AnalysisPanelProps) {
             <CardContent className="p-4">
               <div className="flex items-center gap-2 text-sm font-semibold text-primary mb-2">
                 <Lightbulb className="w-4 h-4" />
-                Do this first
+                Recommended move: {analysis.primary.action}
               </div>
               <p className="text-sm text-foreground leading-relaxed">
-                Compare taking now with what you expect the other player to do next. If you trust them to pass, passing can grow the payoff; if you think they will take, taking now protects your current payoff.
+                {analysis.primary.reason}
               </p>
             </CardContent>
           </Card>

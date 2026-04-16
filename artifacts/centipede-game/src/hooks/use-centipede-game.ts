@@ -1,6 +1,9 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import { 
   GameConfig, GameState, Action,
+  EARLY_TAKE_PENALTY,
+  PENALTY_TURNS,
+  applyPenalties,
   generatePayoffs
 } from '../lib/game-logic';
 
@@ -23,6 +26,7 @@ export function useCentipedeGame() {
       isFinished: false,
       winner: null,
       finalPayoffs: null,
+      penalties: [0, 0],
       history: [],
       takePayoffs,
       finalPassPayoff
@@ -40,6 +44,7 @@ export function useCentipedeGame() {
       isFinished: false,
       winner: null,
       finalPayoffs: null,
+      penalties: [0, 0],
       history: [],
       takePayoffs,
       finalPassPayoff
@@ -68,30 +73,39 @@ export function useCentipedeGame() {
     if (gameState.isFinished) return;
 
     setGameState(prev => {
+      const isPenaltyTake = action === 'TAKE' && prev.stage < PENALTY_TURNS;
+      const playerIndex = prev.currentPlayer === 1 ? 0 : 1;
+      const penalties: [number, number] = [...prev.penalties];
+      if (isPenaltyTake) {
+        penalties[playerIndex] += EARLY_TAKE_PENALTY;
+      }
+
       const newHistory = [...prev.history, {
         stage: prev.stage,
         player: prev.currentPlayer,
         action,
-        payoffsIfTaken: prev.takePayoffs[prev.stage]
+        payoffsIfTaken: applyPenalties(prev.takePayoffs[prev.stage], penalties),
+        penalty: isPenaltyTake ? EARLY_TAKE_PENALTY : undefined
       }];
 
-      if (action === 'TAKE') {
+      if (action === 'TAKE' && !isPenaltyTake) {
         return {
           ...prev,
           isFinished: true,
           winner: prev.currentPlayer,
-          finalPayoffs: prev.takePayoffs[prev.stage],
+          finalPayoffs: applyPenalties(prev.takePayoffs[prev.stage], penalties),
+          penalties,
           history: newHistory
         };
       }
 
       if (prev.stage === config.numStages - 1) {
-        // Last stage and passed -> mutual cooperation
         return {
           ...prev,
           isFinished: true,
           winner: null,
-          finalPayoffs: prev.finalPassPayoff,
+          finalPayoffs: applyPenalties(prev.finalPassPayoff, penalties),
+          penalties,
           history: newHistory
         };
       }
@@ -100,6 +114,7 @@ export function useCentipedeGame() {
         ...prev,
         stage: prev.stage + 1,
         currentPlayer: prev.currentPlayer === 1 ? 2 : 1,
+        penalties,
         history: newHistory
       };
     });

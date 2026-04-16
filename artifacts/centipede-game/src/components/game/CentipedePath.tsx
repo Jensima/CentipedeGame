@@ -1,7 +1,7 @@
-import { GameState, Player } from '@/lib/game-logic';
+import { GameState, PENALTY_TURNS } from '@/lib/game-logic';
 import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
-import { User, Bot, Check, X, ArrowRight } from 'lucide-react';
+import { Check } from 'lucide-react';
 
 interface CentipedePathProps {
   gameState: GameState;
@@ -18,10 +18,11 @@ export function CentipedePath({ gameState, p1IsAI, p2IsAI }: CentipedePathProps)
       <div className="flex items-center min-w-max px-4">
         {Array.from({ length: numStages }).map((_, i) => {
           const isP1Node = i % 2 === 0;
-          const playerNum = isP1Node ? 1 : 2;
           const isCurrent = !isFinished && stage === i;
-          const isPassed = stage > i || (isFinished && history[i]?.action === 'PASS');
-          const isTaken = isFinished && history[i]?.action === 'TAKE';
+          const entry = history.find(item => item.stage === i);
+          const isPassed = entry?.action === 'PASS';
+          const isTaken = entry?.action === 'TAKE';
+          const isPenaltyStage = i < PENALTY_TURNS;
           const payoffs = takePayoffs[i];
           
           return (
@@ -30,7 +31,7 @@ export function CentipedePath({ gameState, p1IsAI, p2IsAI }: CentipedePathProps)
               <div className="relative flex flex-col items-center">
                 {/* Payoff if Taken */}
                 <div className="absolute -top-12 flex flex-col items-center text-xs whitespace-nowrap">
-                  <span className="text-muted-foreground mb-1 font-mono">If Take</span>
+                  <span className="text-muted-foreground mb-1 font-mono">{isPenaltyStage ? "Take Penalty" : "If Take"}</span>
                   <div className="flex gap-2">
                     <span className="text-primary font-bold">{payoffs[0]}</span>
                     <span className="text-warning font-bold">{payoffs[1]}</span>
@@ -43,7 +44,7 @@ export function CentipedePath({ gameState, p1IsAI, p2IsAI }: CentipedePathProps)
                   className={cn(
                     "w-12 h-12 rounded-full flex items-center justify-center border-2 transition-all duration-300 z-10",
                     isCurrent ? "border-white bg-white/10 ring-4 ring-white/20" : "border-muted-foreground/30 bg-card",
-                    isTaken ? "border-destructive bg-destructive/20" : "",
+                    isTaken ? (entry?.penalty ? "border-warning bg-warning/20" : "border-destructive bg-destructive/20") : "",
                     isPassed ? "border-success bg-success/20" : "",
                     isP1Node ? (isCurrent ? "shadow-[0_0_15px_rgba(59,130,246,0.5)]" : "") : (isCurrent ? "shadow-[0_0_15px_rgba(245,158,11,0.5)]" : "")
                   )}
@@ -66,7 +67,7 @@ export function CentipedePath({ gameState, p1IsAI, p2IsAI }: CentipedePathProps)
                 </div>
                 
                 {/* Take action visualization */}
-                {isTaken && (
+                {isTaken && !entry?.penalty && (
                   <motion.div 
                     initial={{ height: 0, opacity: 0 }}
                     animate={{ height: 40, opacity: 1 }}
@@ -101,7 +102,7 @@ export function CentipedePath({ gameState, p1IsAI, p2IsAI }: CentipedePathProps)
 
           <div className={cn(
             "w-12 h-12 rounded-lg rotate-45 flex items-center justify-center border-2 z-10 transition-all",
-            isFinished && stage === numStages ? "border-success bg-success/20 shadow-[0_0_20px_rgba(16,185,129,0.5)]" : "border-muted-foreground/30 bg-card"
+            isFinished && gameState.winner === null ? "border-success bg-success/20 shadow-[0_0_20px_rgba(16,185,129,0.5)]" : "border-muted-foreground/30 bg-card"
           )}>
             <div className="-rotate-45 text-success">
               <Check size={20} />
