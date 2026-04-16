@@ -1,0 +1,196 @@
+Core Strategies & Methods for Centipede Game Implementation
+1. Subgame Perfect Nash Equilibrium (SPNE)
+Method: Solve using backward induction
+Role in your game:
+Compute the optimal rational outcome
+Benchmark strategy (baseline)
+Implementation:
+Traverse game tree from last node → first
+At each node: choose action with maximum payoff
+
+👉 This is your ground truth model
+
+2. Backward Induction Strategy
+Method: Recursive decision-tree solving
+Role:
+Determines optimal action at every stage
+Implementation:
+Represent game as a tree
+Use recursion / dynamic programming
+
+👉 Already referenced in your file: Sequential game + decision tree
+
+3. Best Response Strategy
+
+Method:
+Each player chooses:
+
+Best action given opponent’s strategy
+
+Role:
+Simulates adaptive players
+Implementation:
+For each stage:
+Compute opponent expected move
+Choose best payoff response
+
+👉 Useful for dynamic simulations
+
+4. Mixed Strategy Nash Equilibrium
+Method:
+Players choose Take/Pass with probabilities
+Role:
+Handles uncertainty and unpredictability
+Implementation:
+Assign probability 
+𝑝
+p for “Take”
+Compute expected payoff:
+𝐸
+=
+𝑝
+⋅
+𝑝
+𝑎
+𝑦
+𝑜
+𝑓
+𝑓
+𝑡
+𝑎
+𝑘
+𝑒
++
+(
+1
+−
+𝑝
+)
+⋅
+𝑝
+𝑎
+𝑦
+𝑜
+𝑓
+𝑓
+𝑝
+𝑎
+𝑠
+𝑠
+E=p⋅payoff
+take
+	​
+
++(1−p)⋅payoff
+pass
+	​
+
+
+👉 Mentioned in your doc: Mixed Strategy Optimization
+
+5. Dominance Analysis
+Method:
+Remove dominated strategies
+Role:
+Simplifies decision space
+Implementation:
+If one strategy always gives lower payoff → eliminate
+
+👉 Helps reduce complexity before solving
+
+6. Minimax Strategy (Modified for Sequential Game)
+Method:
+Assume opponent minimizes your payoff
+Role:
+Risk-averse behavior
+Implementation:
+At each node:
+Choose action maximizing minimum payoff
+
+👉 From your list: Minimax Strategy
+
+7. Bayesian Nash Equilibrium
+Method:
+Players have beliefs about opponent type
+Role:
+Models uncertainty (cooperative vs greedy player)
+Implementation:
+Define player types:
+Cooperative (passes more)
+Greedy (takes early)
+Assign probabilities
+Compute expected strategy
+
+👉 From your doc: Bayesian Game
+
+8. Sequential Game Model (Extensive Form)
+Method:
+Represent entire game as decision tree
+Role:
+Backbone of your system
+Implementation:
+Nodes = states
+Edges = actions (Take / Pass)
+Payoffs at terminal nodes
+
+👉 Explicitly mentioned in your file
+
+9. Repeated Game Model
+Method:
+Play Centipede Game multiple times
+Role:
+Captures learning + trust
+Implementation:
+Update strategies based on past outcomes
+Track:
+Cooperation rate
+Payoff history
+
+👉 Also in your file: Repeated Game Model
+
+10. Expected Payoff Maximization
+Method:
+Choose action with highest expected value
+Role:
+Core decision rule for all strategies
+Implementation:
+Combine probabilities + payoffs
+11. Sensitivity Analysis
+Method:
+Change parameters (payoff growth, stages)
+Role:
+Understand how strategies shift
+Implementation:
+Vary:
+Reward increments
+Number of stages
+Observe equilibrium changes
+
+👉 Repeated multiple times in your file
+
+12. Decision Tree Modeling
+Method:
+Explicit tree structure for decisions
+Role:
+Visualization + computation
+Implementation:
+Use:
+Graph structures
+Gambit / Python (networkx)
+If I condense this for your actual implementation
+
+You don’t need everything. The best combination (clean + strong project):
+
+Must-have:
+Sequential Game Model (tree)
+Backward Induction
+SPNE
+Expected Payoff
+Add realism:
+Mixed Strategy
+Bayesian NE
+Best Response
+For extra marks / depth:
+Sensitivity Analysis
+Repeated Game Model
+Dominance Analysis

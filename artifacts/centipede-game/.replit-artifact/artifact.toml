@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Centipede Game"
+version = "1.0.0"
+id = "artifacts/centipede-game"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20140
+
+[services.development]
+run = "pnpm --filter @workspace/centipede-game run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/centipede-game", "run", "build" ]
+publicDir = "artifacts/centipede-game/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20140"
+BASE_PATH = "/"

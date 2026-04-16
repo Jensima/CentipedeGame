@@ -16,6 +16,10 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+- **Centipede Game** (`artifacts/centipede-game`, preview `/`): React + Vite educational simulator for the Centipede Game. Supports Human vs Human, Human vs AI, and AI vs AI modes with local game logic, configurable stages and AI strategy, payoff visualization, strategic recommendations, and action history.
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages
